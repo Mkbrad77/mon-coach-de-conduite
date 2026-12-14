@@ -3,6 +3,8 @@
 Application web progressive (PWA) pour iPhone : un programme de 30 jours, de 15 à 20 minutes par jour, pour apprendre le Code de la route en pensant d'abord à la conduite réelle.
 Elle fonctionne entièrement hors ligne après le premier chargement. Elle n'utilise ni IA, ni compte, ni service payant : tout le contenu est embarqué et l'adaptation est calculée sur l'appareil.
 
+**En ligne :** https://mkbrad77.github.io/mon-coach-de-conduite/ (à ouvrir dans Safari sur iPhone, puis Partager → Sur l'écran d'accueil).
+
 Contenu à jour au 14/12/2026 (dates de consultation des sources dans `content/sources.js`).
 
 ---

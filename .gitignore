@@ -1,0 +1,4 @@
+tools/e2e-screens/
+node_modules/
+.DS_Store
+Thumbs.db

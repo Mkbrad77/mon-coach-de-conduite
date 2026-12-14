@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Galerie des visuels (outil de développement)</title>
+<style>body{font-family:system-ui;background:#111;color:#eee;margin:16px}.g{display:flex;flex-wrap:wrap;gap:12px}.g div{width:110px;text-align:center;font-size:10px}.g svg{width:80px;height:80px}.s{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}.s svg{width:100%;border-radius:12px}</style></head>
+<body><h2>Panneaux</h2><div class="g" id="signs"></div><h2>Scènes du contenu</h2><div class="s" id="scenes"></div>
+<script type="module">
+import { sign, SIGN_NAMES } from '../js/svg/signs.js';
+import { scene } from '../js/svg/scenes.js';
+document.getElementById('signs').innerHTML = Object.keys(SIGN_NAMES).map(k => `<div>${sign(k)}<br>${k}</div>`).join('');
+const out = [];
+try {
+  const { DAYS } = await import('../content/program.js');
+  const { SIMULATIONS } = await import('../content/simulations.js').catch(() => ({ SIMULATIONS: [] }));
+  const add = (label, sc) => sc && out.push(`<div><b>${label}</b>${scene(sc)}</div>`);
+  for (const d of DAYS) { (d.visuals || []).forEach((v, i) => v.scene && add(`J${d.day} visuel ${i + 1}`, v.scene)); d.situation && add(`J${d.day} situation`, d.situation.scene); (d.quiz || []).forEach(q => q.scene && add(q.id, q.scene)); }
+  for (const s of SIMULATIONS) s.steps.forEach((st, i) => add(`${s.id} étape ${i + 1}`, st.scene));
+} catch (e) { out.push('<pre>' + e.stack + '</pre>'); }
+document.getElementById('scenes').innerHTML = out.join('');
+</script></body></html>
